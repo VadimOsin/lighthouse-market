@@ -49,6 +49,10 @@ test('сеть, кассы, вывод, восстановление и свер
   }
   assert.equal(g.shops.length,3)
   assert.equal(expand(g),false)
+  const after50=g.shops.reduce((n,s)=>n+s.history.length,0)
+  assert.equal(g.day,51)
+  assert.ok(after50>2500)
+  console.log(after50,'записей после 50 полных дней')
   const copy=JSON.parse(JSON.stringify(g))
   assert.deepEqual(turn(g),turn(copy))
   assert.deepEqual(g,copy)
@@ -63,8 +67,7 @@ test('сеть, кассы, вывод, восстановление и свер
     assert.equal(s.cash,s.history.reduce((a,r)=>a+r.delta,0))
   }
   const lines=g.shops.flatMap(s=>s.history)
-  console.log(lines.length,'операций за 50 дней')
-  assert.ok(lines.length>2500)
+  console.log(lines.length,'записей с контрольным ходом и выводами')
   assert.equal(lines.reduce((a,r)=>a+r.delta,0),g.shops.reduce((a,s)=>a+s.cash,0))
   g.shops[1].stock[2]++
   assert.ok(!audit(g.shops[1]))
