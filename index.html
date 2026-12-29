@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Маяк — лавка у моря</title><link href="theme.css" rel="stylesheet">
+<body><main>
+<header><h1>⚓ Маяк</h1><label>Точка <select id="shop"></select></label><span id="day"></span><button id="restart">Новая игра</button></header>
+<p id="error" role="alert"></p>
+<div class="account" id="account"></div>
+<section class="top">
+<div class="scene">
+<svg role="img" aria-label="Торговый киоск на набережной у маяка" viewBox="0 0 640 314">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ffad77"/><stop offset="1" stop-color="#ffe8b1"/></linearGradient>
+<pattern id="awning" width="46" height="48" patternUnits="userSpaceOnUse"><path fill="#fff4cc" d="M0 0h46v48H0z"/><path fill="#d85434" d="M0 0h23v48H0z"/></pattern>
+<g id="person"><path fill="#153d4e" d="M-9 -32h19l3 32H5L0-21 -4 0h-9Z"/><rect x="-16" y="-58" width="32" height="36" rx="9" fill="currentColor"/><circle cy="-66" r="13" fill="#ffb57d"/><path d="M-14 -68q0-24 26-9l4 9Z" fill="#562b2b"/><path d="M9-42l17 4v17H9" fill="#e1a34b"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0h640v314H0z"/>
+<circle cx="483" cy="90" r="48" fill="#fff5c3"/>
+<path fill="#d67d63" d="M0 161L70 78l83 63 130-37 109 40 77-12 72 19 99-50v86H0Z"/>
+<path d="M0 159h640v110H0z" fill="#48adb1"/>
+<path d="M416 172h129m-111 10h87m-75 9h43M15 185h80m489 13h52M395 215h110" stroke="#ffe0a6" stroke-width="5"/>
+<path fill="#1e5968" d="M531 163l45-17 63 12v15H527Z"/>
+<path d="M575 146l8-70h19l9 80Z" fill="#fff6c9"/><path d="M580 94h24l3 20h-29ZM578 76V51h28v25ZM573 51l19-16 20 16Z" fill="#c54831"/>
+<path d="M585 55h14v16h-14Z" fill="#ffe380"/>
+<path d="M420 54q9-9 16 1 4-10 15-6m-65-13q7-5 12 1 4-8 12-5" stroke="#754540" stroke-width="3" fill="none"/>
+<path fill="#c88459" d="M0 235h640v79H0Z"/><path d="M0 258h640M0 289h640M0 236h640" stroke="#a46348" stroke-width="4"/>
+<g stroke="#452f36" stroke-width="5" stroke-linejoin="round">
+<rect x="69" y="95" width="286" height="173" rx="6" fill="#f3aa4d"/>
+<rect x="89" y="103" width="245" height="87" fill="#25495a"/>
+<path d="M56 59H366l19 55H37Z" fill="url(#awning)"/>
+<rect x="114" y="23" width="200" height="49" rx="12" fill="#244d4e"/>
+<rect x="56" y="183" width="315" height="17" rx="4" fill="#ffdd89"/>
+<path stroke="#b36134" d="M87 220h250M87 243h250"/>
+</g>
+<text x="214" y="56" fill="white" text-anchor="middle" font-weight="900" font-size="24" id="sign">ПРИЧАЛ</text>
+<text id="shelf" x="98" y="169" font-size="29"></text>
+<use href="#person" x="400" y="272" color="#f0c23c"/><use href="#person" x="454" y="285" color="#e55b35"/><use href="#person" x="513" y="262" color="#35688d"/>
+<g id="crowd"><use href="#person" x="567" y="285" color="#913f66"/><use href="#person" x="610" y="252" color="#84ce9b"/></g>
+</svg>
+<div class="actions"><button id="serve" class="sun">Обслужить гостя</button><button id="end">До вечера</button><button id="week">7 дней</button></div>
+<p id="notice" role="status"></p></div>
+<aside>
+<small id="level"></small><h2 id="event"></h2><p id="mission"></p>
+<progress id="progress" max="1"></progress>
+<button id="expand"></button>
+<div class="rule"><label><input id="auto" type="checkbox"> Автозаказ</label>
+<label>остаток ≤ <input id="min" type="number" min="0" max="50"></label>
+<label>партия <input id="batch" type="number" min="1" max="99"></label></div>
+<p id="autoInfo"></p><button id="take"></button>
+</aside></section>
+<nav><button id="stockTab">Товары</button><button id="logTab">Журнал</button><button id="weights">Сбросить спрос</button></nav>
+<section id="panel">
+<div class="search"><input type="search" id="query" placeholder="Поиск по названию" aria-label="Поиск"><select aria-label="Фильтр" id="filter"></select><span id="total"></span></div>
+<div id="table"></div>
+<div id="pager"><button id="prev">Назад</button> <span id="page"></span> <button id="next">Дальше</button></div>
+<p id="hint"></p></section>
+<details><summary>Как играть и сверять кассу</summary>
+<p>Начните с трёх единиц каждого товара. Обслужите гостя, докупите ходовые товары или включите автозаказ. Гость без покупки уходит. После его визита правило может пополнить запас для следующего гостя. Если денег мало, уменьшите партию. При нулевом запасе и пустой кассе начните новую игру.</p>
+<p>Каждый ход обслуживает гостя на каждой открытой точке. «До вечера» заканчивает текущий день, «7 дней» — текущий и ещё шесть. Событие дня меняет спрос. Суммы вверху относятся к выбранной точке за всё время. В журнале без фильтров сумма движений равна кассе. Расходы включают закупки и расширения. Начальный капитал и переводы между точками учитываются отдельно от выручки. В карман можно взять до 100 ₽ за раз из положительной разницы выручки и расходов с учётом прошлых выводов. Это кассовый расчёт без переоценки остатков.</p>
+<p>Цель — открыть все три точки и накопить в кармане 50 000 ₽. Точка у вокзала чаще продаёт булочки, в старом порту любят рыбу. Сохранение работает в этом браузере. Играйте в одной вкладке.</p>
+</details></main><script type="module" src="ui.mjs"></script></body></html>
